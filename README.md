@@ -10,9 +10,9 @@
     <img alt="python" src="https://img.shields.io/badge/Python-3.10%20(Chaquopy)-3776AB?logo=python&logoColor=white">
 </div>
 <div>
-    <img alt="license" src="https://img.shields.io/github/license/kongdr418/OnmyojiAutoScript-Android">
-    <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/kongdr418/OnmyojiAutoScript-Android/total">
-    <img alt="stars" src="https://img.shields.io/github/stars/kongdr418/OnmyojiAutoScript-Android?style=social">
+    <img alt="license" src="https://img.shields.io/github/license/barnettfan/OnmyojiAutoScript-Android">
+    <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/barnettfan/OnmyojiAutoScript-Android/total">
+    <img alt="stars" src="https://img.shields.io/github/stars/barnettfan/OnmyojiAutoScript-Android?style=social">
 </div>
 
 <br>
@@ -21,7 +21,7 @@
 
 无需电脑 · 免 Root · Shizuku 后台虚拟屏一键托管
 
-#### 上游 OAS 仓库: [kongdr418/OnmyojiAutoScript](https://github.com/kongdr418/OnmyojiAutoScript) · [runhey/OnmyojiAutoScript](https://github.com/runhey/OnmyojiAutoScript)
+#### 上游 OAS 仓库: [barnettfan/OnmyojiAutoScript](https://github.com/barnettfan/OnmyojiAutoScript) · [runhey/OnmyojiAutoScript](https://github.com/runhey/OnmyojiAutoScript)
 
 </div>
 
@@ -56,7 +56,7 @@
 - 已安装并启动 [Shizuku](https://shizuku.rikka.app/)（无需 Root）
 
 ### 使用步骤
-1. 前往 [Releases](https://github.com/kongdr418/OnmyojiAutoScript-Android/releases) 下载并安装最新版 APK；
+1. 前往 [Releases](https://github.com/barnettfan/OnmyojiAutoScript-Android/releases) 下载并安装最新版 APK；
 2. 打开 **Shizuku** 并确保服务正常运行，打开 OASA 并授予 Shizuku 权限；
 3. 进入 **设备与游戏**，选择你的阴阳师客户端包名与 **后台虚拟屏** 模式，点击 **保存并打开虚拟屏幕**；
 4. 在主页选择一个配置（或点右上角 `+` 新增 / **直接导入桌面端 OAS 导出的 `.json` 配置**），按需调整任务；
@@ -91,7 +91,7 @@ OASA 是一款免费开源软件，如果你在任何渠道付费购买了 OASA�
 
 ## 相关项目与鸣谢 Relative Repositories
 
-- [OnmyojiAutoScript](https://github.com/runhey/OnmyojiAutoScript) / [kongdr418/OnmyojiAutoScript](https://github.com/kongdr418/OnmyojiAutoScript)：阴阳师自动化脚本核心引擎
+- [OnmyojiAutoScript](https://github.com/runhey/OnmyojiAutoScript) / [barnettfan/OnmyojiAutoScript](https://github.com/barnettfan/OnmyojiAutoScript)：阴阳师自动化脚本核心引擎
 - [OASX](https://github.com/runhey/OASX)：跨平台 OAS 客户端，本项目界面风格、中文文案、统计与收益看板参考自此项目
 - [Shizuku](https://github.com/RikkaApps/Shizuku)：免 Root 特权 API 桥接
 - [MaaMeow](https://github.com/MaaAssistantArknights)：安卓端独立虚拟屏、共享内存原始帧、熄屏保活与单应用静音思路参考

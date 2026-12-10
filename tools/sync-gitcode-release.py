@@ -130,7 +130,7 @@ def upload_asset(token: str, owner: str, repo: str, tag: str, local_path: Path, 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--owner", default=os.environ.get("GITCODE_OWNER", "kongdr418"))
+    parser.add_argument("--owner", default=os.environ.get("GITCODE_OWNER", "barnettfan"))
     parser.add_argument("--repo", default=os.environ.get("GITCODE_REPO", "oasa-releases"))
     parser.add_argument("--tag", default="latest")
     parser.add_argument("--update-json", required=True)

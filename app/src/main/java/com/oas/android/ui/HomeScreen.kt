@@ -547,9 +547,10 @@ private fun ActiveConfigPanel(
                 }
             }
             Spacer(Modifier.height(10.dp))
+            // 收益页已移除；旧版保存的第 5 个标签状态回退到统计页。
+            val safeTab = tab.coerceIn(0, 3)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val safeTab = tab.coerceIn(0, 4)
-                listOf("总览", "任务", "日志", "统计", "收益").forEachIndexed { index, label ->
+                listOf("总览", "任务", "日志", "统计").forEachIndexed { index, label ->
                     FilterChip(
                         selected = safeTab == index,
                         onClick = { onTab(index) },
@@ -568,12 +569,11 @@ private fun ActiveConfigPanel(
                         showTopTitleBar = false
                     )
                 } else {
-                    when(tab.coerceIn(0, 4)) {
+                    when(safeTab) {
                         0 -> TaskStatusPanel(controller, onEdit, onDevice)
                         1 -> TaskScreen(controller, onEdit)
                         2 -> LogCenterPanel(controller)
                         3 -> StatisticsPanel(controller)
-                        else -> IncomePanel(controller)
                     }
                 }
             }

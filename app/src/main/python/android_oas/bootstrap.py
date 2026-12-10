@@ -897,19 +897,12 @@ def schedule(host,preset=None):
 def _schedule(host):
     global _guard
     from datetime import datetime,timedelta
-    import copy
     from module.logger import logger
     from module.config.anti_ban import AntiBanGuard
     if _guard is None:_guard=AntiBanGuard()
     history=[];failures={}
     if host.isRunning():
         _stop_event.clear();_wakeup_event.clear()
-    source=ast.parse((_root/'script.py').read_text(encoding='utf-8-sig'))
-    script=next(node for node in source.body if isinstance(node,ast.ClassDef) and node.name=='Script')
-    method=next(node for node in script.body if isinstance(node,ast.FunctionDef) and node.name=='_hoard_next_task')
-    namespace=dict(datetime=datetime,timedelta=timedelta,copy=copy,logger=logger)
-    exec(compile(ast.Module(body=[method],type_ignores=[]),'oas-task-hoarding','exec'),namespace)
-    hoarding=types.SimpleNamespace(config=config(),task_hoarding_until=None,task_hoarding_released=False,is_first_task=True)
     idle_since=None;idle_prepared=False;game_closed=False;display_released=False;wait_message=None
     try:
         while host.isRunning() and not _stop_event.is_set():
@@ -921,7 +914,6 @@ def _schedule(host):
                 if message!=wait_message:host.log(message);wait_message=message
                 _wait_idle(host,(wake-datetime.now()).total_seconds());continue
             if not pending:
-                hoarding.task_hoarding_until=None;hoarding.task_hoarding_released=False
                 from datetime import datetime
                 delay=max(0.0,(waiting[0].next_run-datetime.now()).total_seconds())
                 if idle_since is None:idle_since=time.monotonic()
@@ -945,7 +937,8 @@ def _schedule(host):
                 message='等待计划任务：'+waiting[0].command
                 if message!=wait_message:host.log(message);wait_message=message
                 _wait_idle(host,delay);continue
-            candidate=namespace['_hoard_next_task'](hoarding,pending[0],datetime.now())
+            # Self 已由 get_next_task 管理队列，不再提供旧的 _hoard_next_task。
+            candidate=pending[0]
             if candidate.next_run>datetime.now():_wait_idle(host,(candidate.next_run-datetime.now()).total_seconds());continue
             if display_released and hasattr(host,'ensureDisplay'):
                 host.log('计划任务到点，自动重建后台虚拟屏')
@@ -954,7 +947,6 @@ def _schedule(host):
             if not host.isRunning() or _stop_event.is_set():break
             idle_since=None;idle_prepared=False;wait_message=None;started=time.monotonic()
             result=json.loads(run(candidate.command,host));history.append(result)
-            hoarding.is_first_task=False
             _guard.record_active(time.monotonic()-started)
             if len(history)>100:history=history[-100:]
             if result['status']=='cancelled':return json.dumps(dict(status='cancelled',detail='计划运行已停止',runs=history),ensure_ascii=False)

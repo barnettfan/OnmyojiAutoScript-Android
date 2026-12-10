@@ -12,8 +12,9 @@
         <package android:name="moe.shizuku.privileged.api" />
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
     </queries>
+    <!-- Request the device's larger per-app heap class for Python, OCR, and frame-processing workloads. -->
     <application android:name=".OasApp" android:label="OASA" android:theme="@style/OasNativeTheme"
-        android:allowBackup="false" android:supportsRtl="true" android:icon="@drawable/oasx_logo">
+        android:allowBackup="false" android:supportsRtl="true" android:icon="@drawable/oasx_logo" android:largeHeap="true">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
             android:screenOrientation="portrait">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>

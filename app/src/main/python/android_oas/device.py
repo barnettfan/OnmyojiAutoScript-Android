@@ -131,6 +131,14 @@ def install(root,host,check):
         def app_stop(self,package_name=None):check();host.stopPackage(str(package_name or self.package))
         def app_is_alive(self,package_name=None,**kwargs):return bool(self.adb_shell(['pidof',str(package_name or self.package)]).strip())
         def app_is_running(self):return bool(host.isGameForeground())
+        def app_lost_login(self):
+            """Android has no desktop MPay login window to probe.
+
+            Keep the mobile behavior used by the reference Android project:
+            foreground state is checked by app_is_running(), while an in-game
+            login page is handled by the regular page and Restart flows.
+            """
+            return False
         def app_current_adb(self):return str(host.currentPackage())
         app_current_uiautomator2=app_current_adb
         def wait_app_start_ready(self,timeout=15,interval=.5):

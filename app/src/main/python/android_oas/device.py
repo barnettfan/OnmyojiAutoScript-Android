@@ -33,6 +33,10 @@ def install(root,host,check):
     namespace.update(dict(__name__='module.device.control',time=time,np=np,Timer=Timer,cached_property=cached_property,logger=logger,IS_WINDOWS=False))
     for name in ('Minitouch','Adb','Scrcpy','Window','Platform','Screenshot','AppControl'):
         namespace[name]=type(name,(),{})
+    class AndroidDesktopDevice:
+        """Android placeholder for Self's desktop-only device lifecycle mixin."""
+        is_desktop=False
+    namespace['DesktopDevice']=AndroidDesktopDevice
     def original_class(filename,name):
         parsed=ast.parse((root/filename).read_text(encoding='utf-8-sig'))
         node=next(item for item in parsed.body if isinstance(item,ast.ClassDef) and item.name==name)
